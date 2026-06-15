@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Modern Analog Clock</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <h1>🕒 Analog Clock</h1>
+
+    <div class="clock">
+        <div class="clock">
+
+    <span class="num num12">12</span>
+    <span class="num num3">3</span>
+    <span class="num num6">6</span>
+    <span class="num num9">9</span>
+
+    <div class="mark m1"></div>
+    <div class="mark m2"></div>
+    <div class="mark m4"></div>
+    <div class="mark m5"></div>
+    <div class="mark m7"></div>
+    <div class="mark m8"></div>
+    <div class="mark m10"></div>
+    <div class="mark m11"></div>
+
+    <div class="hour"></div>
+    <div class="minute"></div>
+    <div class="second"></div>
+
+</div>
+    </div>
+
+    <div id="digital"></div>
+
+    <script>
+        let hour = document.querySelector(".hour");
+        let minute = document.querySelector(".minute");
+        let second = document.querySelector(".second");
+
+        function clock() {
+
+            let date = new Date();
+
+            let hr = date.getHours() % 12;
+            let mint = date.getMinutes();
+            let sec = date.getSeconds();
+
+            hour.style.transform =
+                `rotate(${hr * 30 + mint * 0.5}deg)`;
+
+            minute.style.transform =
+                `rotate(${mint * 6 + sec * 0.1}deg)`;
+
+            second.style.transform =
+                `rotate(${sec * 6}deg)`;
+
+            document.getElementById("digital").innerText =
+                `${String(date.getHours()).padStart(2,"0")}:${String(mint).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+        }
+
+        clock();
+        setInterval(clock, 1000);
+    </script>
+
+</body>
+</html>
